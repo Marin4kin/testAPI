@@ -36,3 +36,19 @@
 7. Проверьте ответ от сервера, чтобы убедиться, что issue 2 было успешно удалено.
 
 Обратите внимание, что метод DELETE обычно используется для удаления ресурсов, поэтому рекомендуется использовать его вместо POST для удаления issue.
+
+Важно: GitHub REST API не предоставляет публичный метод удаления issue через POST /repos/{owner}/{repo}/issues/{issue_number}; 
+в документации описаны получение, создание, обновление, блокировка и разблокировка, но не удаление issue. Поэтому запрос с телом {"issueId": 2} 
+в Postman не удалит GitHub issue и, вероятно, вернёт 404 Not Found, если URL не соответствует реальному endpoint GitHub.
+
+Для тестирования негативных кейсов можно использовать, например, несуществующий номер issue:
+
+GET https://api.github.com/repos/{owner}/{repo}/issues/999999
+
+Для корректных запросов к GitHub используйте формат:
+
+https://api.github.com/repos/{owner}/{repo}/issues
+и передавайте Personal Access Token в заголовке:
+
+Authorization: Bearer <YOUR-TOKEN>
+GitHub в примерах также рекомендует заголовок Accept: application/vnd.github+json.
